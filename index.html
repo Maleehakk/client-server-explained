@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hello, Server! A simple, playful explanation of client-server architecture with an animated request and response demo.">
+<meta name="author" content="Maleeha">
+<meta name="theme-color" content="#ff8fc7">
+<title>Hello, Server! 💌 Client-server architecture explained</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💌%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sparkles" aria-hidden="true"></div>
+
+<header class="hero">
+  <p class="eyebrow">✨ a tiny guide to the web ✨</p>
+  <h1>Hello, <span class="grad">Server!</span> 💌</h1>
+  <p class="lead">Every time you open an app or a website, two friends are chatting behind the scenes:
+    a <b>client</b> that asks and a <b>server</b> that answers. Let's watch them talk!</p>
+  <nav class="pills" aria-label="Sections">
+    <a href="#what">What is it?</a>
+    <a href="#play">Try it</a>
+    <a href="#steps">The steps</a>
+    <a href="#words">Glossary</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. What is client-server? -->
+  <section id="what" class="card">
+    <h2>🌷 What is client-server?</h2>
+    <p>Client-server is the way most of the internet is built. The work is split between two sides:</p>
+    <div class="duo">
+      <div class="mini mini--pink">
+        <div class="emoji">💻</div>
+        <h3>The client</h3>
+        <p>The thing <b>you</b> use: a browser, a phone app or a game. It <b>sends requests</b>
+          and shows you the answers nicely.</p>
+      </div>
+      <div class="mini mini--lilac">
+        <div class="emoji">🏰</div>
+        <h3>The server</h3>
+        <p>A computer somewhere else that is always on. It <b>listens for requests</b>,
+          does the work, looks things up in its <b>database</b> and sends back a <b>response</b>.</p>
+      </div>
+    </div>
+    <div class="cafe">
+      <span class="cafe__icon">☕</span>
+      <p><b>Think of a café.</b> You (the client) give your order to the counter. The kitchen
+        (the server) makes it using what is in the fridge (the database) and hands it back.
+        You never walk into the kitchen yourself, and the kitchen serves many customers at once.</p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive demo -->
+  <section id="play" class="card">
+    <h2>💖 Try it yourself</h2>
+    <p>Pick a request for <b>Client Cleo</b> to send. Watch the envelope fly to <b>Server Stella</b>
+      and come back with an answer.</p>
+
+    <div class="actions" role="group" aria-label="Choose a request">
+      <button class="btn" data-req="profile">👤 Get my profile</button>
+      <button class="btn" data-req="message">💬 Send a message</button>
+      <button class="btn" data-req="missing">🔍 Ask for a missing page</button>
+      <button class="btn" data-req="busy">😵 Server is too busy</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <figure class="buddy" id="client">
+        <svg viewBox="0 0 160 140" class="buddy__art" aria-hidden="true">
+          <rect x="22" y="14" width="116" height="80" rx="14" fill="#fff" stroke="#ff6fb5" stroke-width="5"/>
+          <rect x="32" y="24" width="96" height="60" rx="8" fill="#ffe3f1"/>
+          <circle class="eye" cx="64" cy="52" r="6" fill="#4a2a4f"/>
+          <circle class="eye" cx="96" cy="52" r="6" fill="#4a2a4f"/>
+          <circle cx="55" cy="64" r="5" fill="#ffb3d6"/>
+          <circle cx="105" cy="64" r="5" fill="#ffb3d6"/>
+          <path d="M70 66 q10 9 20 0" stroke="#4a2a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M8 104 h144 l-14 14 h-116 z" fill="#ff8fc7"/>
+          <path d="M112 8 l4 -8 l4 8 l8 4 l-8 4 l-4 8 l-4 -8 l-8 -4 z" fill="#ffd166"/>
+        </svg>
+        <figcaption><b>Client Cleo</b><span>your browser 💻</span></figcaption>
+      </figure>
+
+      <div class="wire" aria-hidden="true">
+        <div class="wire__line"></div>
+        <div class="envelope" id="envelope">💌</div>
+      </div>
+
+      <figure class="buddy" id="server">
+        <svg viewBox="0 0 160 140" class="buddy__art" aria-hidden="true">
+          <rect x="30" y="30" width="100" height="96" rx="14" fill="#fff" stroke="#a78bfa" stroke-width="5"/>
+          <path d="M30 30 v-14 h16 v10 h14 v-10 h16 v10 h14 v-10 h16 v10 h14 v-10 h10 v14" fill="#e9ddff" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round"/>
+          <circle class="eye" cx="64" cy="62" r="6" fill="#4a2a4f"/>
+          <circle class="eye" cx="96" cy="62" r="6" fill="#4a2a4f"/>
+          <circle cx="55" cy="74" r="5" fill="#ffb3d6"/>
+          <circle cx="105" cy="74" r="5" fill="#ffb3d6"/>
+          <path class="mouth" d="M70 76 q10 9 20 0" stroke="#4a2a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="48" y="96" width="64" height="8" rx="4" fill="#e9ddff"/>
+          <rect x="48" y="110" width="64" height="8" rx="4" fill="#e9ddff"/>
+          <circle class="led" cx="120" cy="100" r="4" fill="#5eead4"/>
+          <circle class="led" cx="120" cy="114" r="4" fill="#5eead4"/>
+        </svg>
+        <figcaption><b>Server Stella</b><span>the always-on helper 🏰</span></figcaption>
+        <div class="jewel" id="db" title="Database">💎 <span>database</span></div>
+      </figure>
+    </div>
+
+    <div class="log" id="log" aria-live="polite">
+      <p class="log__hint">👆 Choose a request above to start.</p>
+    </div>
+  </section>
+
+  <!-- 3. Steps -->
+  <section id="steps" class="card">
+    <h2>🎀 The steps of one request</h2>
+    <ol class="steps">
+      <li><span>1</span><h3>Request</h3><p>The client sends a message like <code>GET /profile</code>: what it wants and where.</p></li>
+      <li><span>2</span><h3>Travel</h3><p>The request travels over the internet (using <b>HTTP</b>) to the server's address.</p></li>
+      <li><span>3</span><h3>Process</h3><p>The server checks the request: is it allowed, is it valid, what work is needed?</p></li>
+      <li><span>4</span><h3>Database</h3><p>If it needs data, the server reads or saves it in the database.</p></li>
+      <li><span>5</span><h3>Response</h3><p>The server replies with a <b>status code</b> (like <code>200 OK</code>) and the data.</p></li>
+      <li><span>6</span><h3>Show</h3><p>The client turns the response into something pretty on your screen. ✨</p></li>
+    </ol>
+  </section>
+
+  <!-- 4. Glossary -->
+  <section id="words" class="card">
+    <h2>📒 Mini glossary</h2>
+    <dl class="glossary">
+      <div><dt>Client</dt><dd>The program that asks for things (browser, app).</dd></div>
+      <div><dt>Server</dt><dd>The program or computer that answers requests.</dd></div>
+      <div><dt>Request</dt><dd>A message from client to server asking for something.</dd></div>
+      <div><dt>Response</dt><dd>The server's reply: a status code plus data.</dd></div>
+      <div><dt>HTTP</dt><dd>The shared language clients and servers use on the web.</dd></div>
+      <div><dt>Status code</dt><dd>A number saying how it went: 200 OK, 201 Created, 404 Not Found, 503 Busy.</dd></div>
+      <div><dt>Database</dt><dd>Where the server keeps data safely, like a jewel box. 💎</dd></div>
+      <div><dt>API</dt><dd>The list of requests a server understands, like a café menu.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 5. Quiz -->
+  <section id="quiz" class="card">
+    <h2>🧁 Quick quiz</h2>
+    <p>Three tiny questions. Get them right for a surprise!</p>
+    <div id="quizBox"></div>
+    <p class="score" id="score" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Made with 💖 by <b>Maleeha</b> · Hello, Server!</p>
+</footer>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
